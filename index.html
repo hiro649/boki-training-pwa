@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123f5a" />
+    <title>簿記論 論点別トレーニング</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Tax Accountant Exam</p>
+        <h1>簿記論 論点別トレーニング</h1>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span id="answeredCount">0</span>/<span id="totalCount">0</span>
+        <small>回答済み</small>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="論点選択">
+        <div class="toolbar">
+          <button id="allModeButton" class="mode-button is-active" type="button">論点別</button>
+          <button id="reviewModeButton" class="mode-button" type="button">復習</button>
+        </div>
+        <label class="search-label">
+          <span>論点検索</span>
+          <input id="topicSearch" type="search" placeholder="例: 税効果、リース" />
+        </label>
+        <div id="topicList" class="topic-list"></div>
+      </aside>
+
+      <section class="workbench">
+        <div class="session-bar">
+          <div>
+            <p id="currentTopicLabel" class="eyebrow">論点を選択</p>
+            <h2 id="questionTitle">左から論点を選んで開始</h2>
+          </div>
+          <div class="session-actions">
+            <button id="shuffleButton" class="secondary-button" type="button">ランダム</button>
+            <button id="resetButton" class="secondary-button" type="button">進捗リセット</button>
+          </div>
+        </div>
+
+        <article class="question-panel">
+          <div class="question-meta">
+            <span id="questionIndex">-</span>
+            <span id="questionDifficulty">-</span>
+            <span id="reviewPriority" hidden>-</span>
+          </div>
+          <p id="questionText" class="question-text">
+            電車移動中に1問ずつ解けるよう、短めの論点別問題を表示します。
+          </p>
+          <label class="answer-box">
+            <span>解答入力</span>
+            <textarea id="answerInput" rows="5" placeholder="例:（借）減価償却費 200,000 /（貸）減価償却累計額 200,000"></textarea>
+          </label>
+          <div class="answer-actions">
+            <button id="checkButton" class="primary-button" type="button" disabled>自動採点する</button>
+            <button id="markCorrectButton" class="grade-button correct" type="button" disabled>正解にする</button>
+            <button id="markWrongButton" class="grade-button wrong" type="button" disabled>復習に入れる</button>
+            <button id="nextButton" class="secondary-button" type="button" disabled>次の問題</button>
+          </div>
+        </article>
+
+        <section id="explanationPanel" class="explanation-panel" hidden>
+          <div class="result-line" id="resultLine"></div>
+          <dl class="explanation-grid">
+            <div>
+              <dt>正答</dt>
+              <dd id="correctAnswer"></dd>
+            </div>
+            <div>
+              <dt>簿記論の処理</dt>
+              <dd id="bookkeepingPoint"></dd>
+            </div>
+            <div>
+              <dt>理論背景</dt>
+              <dd id="theoryPoint"></dd>
+            </div>
+            <div>
+              <dt>基準・条文リンク</dt>
+              <dd id="standardPoint"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="stats-panel" aria-labelledby="statsTitle">
+          <div class="stats-header">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h2 id="statsTitle">学習成績</h2>
+            </div>
+          </div>
+          <div id="overallStats" class="overall-stats" aria-live="polite"></div>
+          <div id="weakTopicSummary" class="weak-topic-summary" aria-live="polite"></div>
+          <div id="topicStatsList" class="topic-stats-list"></div>
+          <div id="subTopicStatsPanel" class="subtopic-stats-panel" aria-labelledby="subTopicStatsTitle">
+            <div class="stats-subheader">
+              <p class="eyebrow">Sub Topic</p>
+              <h3 id="subTopicStatsTitle">細論点別成績</h3>
+            </div>
+            <div id="subTopicStatsList" class="subtopic-stats-list"></div>
+          </div>
+          <div class="daily-stats" aria-labelledby="dailyStatsTitle">
+            <div class="stats-subheader">
+              <p class="eyebrow">Daily</p>
+              <h3 id="dailyStatsTitle">日次学習履歴</h3>
+            </div>
+            <div id="dailyTodayStats" class="overall-stats" aria-live="polite"></div>
+            <div id="learningSummary" class="learning-summary"></div>
+            <div id="recentDailyStats" class="recent-daily-stats"></div>
+          </div>
+          <div class="theory-card-panel" aria-labelledby="theoryCardsTitle">
+            <div class="stats-subheader">
+              <p class="eyebrow">Theory</p>
+              <h3 id="theoryCardsTitle">財務諸表論カード</h3>
+            </div>
+            <label class="theory-search-label">
+              <span>理論カード検索</span>
+              <input id="theorySearch" type="search" placeholder="例: 税効果、BS、収益認識" />
+            </label>
+            <div id="theoryCardsList" class="theory-cards-list"></div>
+          </div>
+          <details class="quality-summary-panel" open>
+            <summary>問題データ品質</summary>
+            <div id="questionQualitySummary" class="quality-summary"></div>
+            <div id="qualityStatusSummary" class="quality-status-summary"></div>
+            <div id="topicQualitySummary" class="topic-quality-summary"></div>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <script src="data/questions.js"></script>
+    <script src="data/theory-cards.js"></script>
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && ["http:", "https:"].includes(location.protocol)) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+            console.warn("Service worker registration failed.", error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
