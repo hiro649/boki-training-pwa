@@ -20,6 +20,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
@@ -31,12 +32,21 @@ textarea {
   font: inherit;
 }
 
+button {
+  touch-action: manipulation;
+}
+
+input,
+textarea {
+  font-size: 16px;
+}
+
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px clamp(16px, 4vw, 40px);
+  padding: calc(20px + env(safe-area-inset-top)) clamp(16px, 4vw, 40px) 20px;
   background: #0e2f35;
   color: #fff;
 }
@@ -91,7 +101,7 @@ h2 {
   gap: 20px;
   width: min(1180px, 100%);
   margin: 0 auto;
-  padding: 22px clamp(14px, 3vw, 28px) 32px;
+  padding: 22px clamp(14px, 3vw, 28px) calc(32px + env(safe-area-inset-bottom));
 }
 
 .sidebar,
@@ -122,7 +132,8 @@ h2 {
 .secondary-button,
 .primary-button,
 .grade-button {
-  min-height: 42px;
+  min-height: 44px;
+  padding: 9px 12px;
   border-radius: 8px;
   border: 1px solid var(--line);
   cursor: pointer;
@@ -169,8 +180,8 @@ button:disabled {
 
 .search-label input {
   width: 100%;
-  min-height: 42px;
-  padding: 8px 10px;
+  min-height: 44px;
+  padding: 9px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -185,6 +196,7 @@ button:disabled {
   display: grid;
   gap: 4px;
   width: 100%;
+  min-height: 48px;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -270,7 +282,7 @@ button:disabled {
 
 .answer-box textarea {
   width: 100%;
-  min-height: 132px;
+  min-height: 152px;
   resize: vertical;
   padding: 12px;
   border: 1px solid var(--line);
@@ -314,6 +326,10 @@ button:disabled {
   gap: 10px;
   margin-top: 18px;
   flex-wrap: wrap;
+}
+
+.answer-actions button {
+  flex: 1 1 150px;
 }
 
 .result-line {
@@ -537,8 +553,8 @@ button:disabled {
 
 .theory-search-label input {
   width: 100%;
-  min-height: 42px;
-  padding: 8px 10px;
+  min-height: 44px;
+  padding: 9px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
@@ -823,14 +839,31 @@ button:disabled {
 @media (max-width: 780px) {
   .app-header {
     align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: calc(16px + env(safe-area-inset-right));
+    padding-left: calc(16px + env(safe-area-inset-left));
+  }
+
+  .score-card {
+    width: 100%;
   }
 
   .layout {
     grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
   }
 
   .sidebar {
     position: static;
+    padding: 12px;
+  }
+
+  .topic-list {
+    max-height: 42vh;
+    overflow: auto;
+    padding-right: 2px;
   }
 
   .session-bar {
@@ -841,6 +874,32 @@ button:disabled {
   .session-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .question-panel,
+  .explanation-panel,
+  .stats-panel {
+    padding: 16px;
+  }
+
+  .question-text {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .answer-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .answer-actions button {
+    width: 100%;
+  }
+
+  .explanation-grid dd {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
   }
 
   .overall-stats {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "boki-training-pwa-v2";
+const CACHE_NAME = "boki-training-pwa-v3";
 
 const CACHE_ASSETS = [
   "./",

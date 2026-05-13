@@ -1350,6 +1350,7 @@ function showModelAnswer() {
   els.markCorrectButton.disabled = false;
   els.markWrongButton.disabled = false;
   els.nextButton.disabled = false;
+  els.explanationPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   renderProgress();
   renderTopics();
   renderStats();
