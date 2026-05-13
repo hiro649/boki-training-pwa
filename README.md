@@ -7,6 +7,12 @@
 通常利用は、`index.html` をブラウザで直接開くだけで動きます。通常利用ではサーバーやインストールは不要です。
 ただし、PWAとしてのService Worker、ホーム画面追加、オフライン起動を確認する場合のみ、`localhost` またはHTTPS配信が必要です。`file://` ではService Workerは登録されません。
 
+## 公開URL
+
+GitHub Pagesで以下に公開しています。PCとスマホのどちらからもアクセスできます。
+
+https://hiro649.github.io/boki-training-pwa/
+
 ## 現在の到達点
 
 - 問題データ新形式移行完了
@@ -137,7 +143,7 @@
 1. 財務諸表論カードの内容拡充
 2. 問題追加と品質レビュー運用の継続
 3. 採点精度の改善
-4. PWA実機確認・アイコン配置・オフライン動作確認
+4. スマホ実機PWA確認・公開URLでのオフライン動作確認
 5. クラウド保存設計
 6. Firebase / Supabase による別デバイス同期
 
@@ -328,7 +334,7 @@
 - 財務諸表論カードの内容拡充
 - 問題追加と品質レビュー運用の継続
 - 採点精度の改善
-- GitHub Pages公開・スマホ実機PWA確認
+- スマホ実機PWA確認
 - 公開URLでのManifest / Service Worker / icons / Offline確認
 - クラウド保存設計
 - Firebase / Supabase による別デバイス同期
@@ -1435,7 +1441,7 @@ node scripts/test-grading.js
 1. 財務諸表論カードの内容拡充
 2. 問題追加と品質レビュー運用の継続
 3. 採点精度の改善
-4. GitHub Pages公開・スマホ実機PWA確認
+4. スマホ実機PWA確認
 5. 公開URLでのManifest / Service Worker / icons / Offline確認
 6. クラウド保存設計
 7. Firebase / Supabase による別デバイス同期
@@ -1554,3 +1560,25 @@ GitHub Pages公開後の切り分け:
 2026-05-13 GitHub Pages公開準備メモ: GitHub Pagesで公開する場合の手順、`localhost` とHTTPS公開URLの違い、サブディレクトリ配信時の `manifest.webmanifest` / `service-worker.js` / `CACHE_ASSETS` の確認結果をREADMEに追記しました。今回はREADMEのみを変更し、UI、問題データ、採点ロジック、保存キー、PWA実装ファイルは変更していません。
 
 2026-05-13 GitHub Pages公開前の最終整備: README内のPWA次ステップを、GitHub Pages公開・スマホ実機PWA確認、公開URLでのManifest / Service Worker / icons / Offline確認へ更新しました。GitHubにコードを置き、GitHub Pagesが静的ファイルをHTTPS配信する流れを明記しました。GitHub Pages化後も回答履歴は端末・ブラウザごとの `localStorage` に保存され、スマホとPCの履歴同期はまだ未対応です。端末間同期は将来のFirebase / Supabaseなどのクラウド保存フェーズで対応します。今回はREADMEのみを変更し、`CACHE_NAME` は `boki-training-pwa-v2` のままです。
+
+## 2026-05-13 PWA公開後確認結果
+
+公開URL: https://hiro649.github.io/boki-training-pwa/
+
+### 確認済み
+
+- PC DevToolsで Manifest / Service Worker / Cache Storage を確認
+- Service Worker scope が https://hiro649.github.io/boki-training-pwa/ 配下であることを確認
+- Cache Storage に boki-training-pwa-v2 が作成されていることを確認
+- Cache Storage に主要ファイルが保存されていることを確認
+- Console error 0件
+- Network Offline で再読み込み可能
+- スマホ実機でホーム画面追加を確認
+- スマホ実機でホーム画面からの起動を確認
+- スマホ実機でオフライン表示を確認
+
+### 未対応・改善候補
+
+- 必要に応じて、スマホ画面での入力欄・ボタン・解説スクロールの操作性を継続確認
+- 今後、問題データやUIを更新した場合は CACHE_NAME を更新する
+- 端末間の学習履歴同期は未対応。将来的に Firebase / Supabase 等で検討
